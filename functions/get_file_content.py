@@ -1,5 +1,22 @@
 import os
 
+from google.genai import types
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Read file from a given file path under the working directory, limit reading to the first 10000 characters",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="file path to the reading file, relative to the working directory ",
+            )
+        },
+        required=["file_path"],
+    ),
+)
+
 
 def get_file_content(working_directory, file_path):
     working_directory_abs = os.path.abspath(working_directory)
